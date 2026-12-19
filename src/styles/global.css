@@ -1,5 +1,6 @@
 @import "./tokens/design-tokens.css";
 @import "./tokens/typography.css";
+@import "./base/reset.css";
 @import "./layout.css";
 @import "./motion.css";
 @import "./text-motion.css";
@@ -9,17 +10,15 @@
 @import "./hero-system.css";
 @import "./system-stage.css";
 @import "./section-system.css";
-@import "./understand.css";
-@import "./build.css";
+@import "./section-list.css";
 @import "./work.css";
-@import "./about.css";
 @import "./cta.css";
+@import "./not-found.css";
 @import "./interaction-buttons.css";
 @import "./interaction-navigation.css";
 @import "./navigation-menu.css";
 @import "./footer.css";
 @import "./whatsapp.css";
-@import "./base/reset.css";
 
 html {
   background: var(--color-bg-primary);

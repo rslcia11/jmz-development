@@ -16,6 +16,8 @@ html:has(.mobile-menu[open]) {
   margin: 0;
   padding: 0;
   border: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   background: var(--color-bg-primary);
   color: var(--color-text-primary);
   opacity: 0;
@@ -116,6 +118,21 @@ html:has(.mobile-menu[open]) {
 
 .mobile-menu__email + .mobile-menu__email {
   margin-top: var(--space-3);
+}
+
+@media (max-height: 30rem) {
+  .mobile-menu__inner {
+    padding-bottom: var(--space-6);
+  }
+
+  .mobile-menu__links {
+    padding-block: var(--space-4);
+  }
+
+  .mobile-menu__links a {
+    padding-block: var(--space-3);
+    font-size: var(--text-heading-md);
+  }
 }
 
 /*

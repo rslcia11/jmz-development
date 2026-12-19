@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { contactLink } from "../data/navigation";
+---
+
+<BaseLayout
+  title="Página no encontrada | JMZ Development"
+  description="La página que buscas no existe o fue movida."
+>
+  <section class="not-found" aria-labelledby="not-found-title">
+    <div class="not-found__inner container">
+      <p class="not-found__eyebrow">404 — Not found</p>
+
+      <h1 id="not-found-title" class="not-found__title">
+        Esta página no existe.
+      </h1>
+
+      <p class="not-found__lead">
+        El enlace puede haber cambiado o la dirección tiene un error. Puedes
+        volver al inicio o escribirnos directo.
+      </p>
+
+      <div class="hero__actions">
+        <a class="hero__primary-action" href="/">Volver al inicio</a>
+        <a class="hero__secondary-action" href={contactLink.href}>Hablemos</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

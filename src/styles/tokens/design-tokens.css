@@ -54,7 +54,7 @@
 
 /* ========================================
    JMZ — LAYOUT TOKENS
-   Consumed by .container / .layout-grid (layout.css).
+   Consumed by .container (layout.css) and section grids.
    ======================================== */
 
 :root {

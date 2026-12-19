@@ -1,4 +1,4 @@
-﻿@font-face {
+@font-face {
   font-family: "Geist";
   src: url("/fonts/geist/Geist-Variable.woff2") format("woff2");
   font-style: normal;
@@ -20,11 +20,11 @@
 
   --text-display-xl: clamp(4rem, 10vw, 9rem);
   --text-display-lg: clamp(3.5rem, 8vw, 7rem);
-  --text-display-md: clamp(3rem, 6vw, 5rem);
+  --text-display-md: clamp(2.5rem, 6vw, 5rem);
 
-  --text-heading-xl: clamp(2.5rem, 5vw, 4rem);
-  --text-heading-lg: clamp(2rem, 4vw, 3rem);
-  --text-heading-md: clamp(1.5rem, 3vw, 2rem);
+  --text-heading-xl: clamp(2rem, 5vw, 4rem);
+  --text-heading-lg: clamp(1.75rem, 4vw, 3rem);
+  --text-heading-md: clamp(1.25rem, 3vw, 2rem);
 
   --text-body-lg: 1.25rem;
   --text-body-md: 1rem;

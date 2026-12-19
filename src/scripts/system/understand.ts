@@ -106,97 +106,112 @@ export function playUnderstand(
   coreLight.position.set(0, 0, 0.6);
   core?.object.add(coreLight);
 
-  // Start state.
   const restX = pose.rotation.x;
   const restY = pose.rotation.y;
-  pose.rotation.set(restX + 0.2, restY - 0.2, 0);
-  blocks.forEach(({ object }, index) => {
-    object.position.copy(chaos[index].position);
-    object.rotation.setFromVector3(chaos[index].rotation);
-  });
-  for (const object of [...links, ...nodes]) object.scale.setScalar(HIDDEN);
-  syncTangle();
-
-  const timeline = gsap.timeline({
-    paused: true,
-    defaults: { ease: "power2.inOut", duration: 1 },
-    onUpdate: () => {
-      syncTangle();
-      invalidate();
-    },
-  });
-
-  // 01 — Context: gather halfway, turns relax.
-  blocks.forEach(({ object, home }, index) => {
-    const goal = index < modules.length ? home : landing[index - modules.length];
-    const halfway = chaos[index].position.clone().lerp(goal, 0.55);
-    timeline
-      .to(object.position, { x: halfway.x, y: halfway.y, z: halfway.z }, 0)
-      .to(
-        object.rotation,
-        {
-          x: chaos[index].rotation.x * 0.35,
-          y: chaos[index].rotation.y * 0.35,
-          z: chaos[index].rotation.z * 0.35,
-        },
-        0,
-      );
-  });
-  timeline.to(pose.rotation, { x: restX + 0.15, y: restY - 0.2, duration: 2 }, 0);
-
-  // 02 — Goal: everything finds its place.
-  blocks.forEach(({ object, home }, index) => {
-    const goal = index < modules.length ? home : landing[index - modules.length];
-    const at = 1 + (index % 6) * 0.04;
-    timeline
-      .to(object.position, { x: goal.x, y: goal.y, z: goal.z, ease: "expo.out" }, at)
-      .to(object.rotation, { x: 0, y: 0, z: 0, ease: "expo.out" }, at);
-  });
-  timeline.to(pose.rotation, { x: restX, y: restY, duration: 1 }, 2);
-
-  // 03 — Scope: only what's needed stays.
-  timeline.to(tangleMaterial, { opacity: 0, duration: 0.6 }, 2);
-  fragments.forEach(({ object, materials }, index) => {
-    const target = byLabel.get(fragments[index].data.into)!;
-    const at = 2 + index * 0.03;
-    timeline
-      .to(object.position, { z: target.home.z, duration: 0.7, ease: "power3.in" }, at)
-      .to(object.scale, { x: 0.6, y: 0.6, z: 0.6, duration: 0.7, ease: "power3.in" }, at)
-      .to(materials, { opacity: 0, duration: 0.5 }, at + 0.2);
-  });
-  timeline
-    .to(
-      links.map(({ scale }) => scale),
-      { x: 1, y: 1, z: 1, duration: 0.5, stagger: 0.05 },
-      2.3,
-    )
-    .to(
-      nodes.map(({ scale }) => scale),
-      { x: 1, y: 1, z: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.04 },
-      2.5,
-    )
-    .to(coreLight, { intensity: 2.5, duration: 0.5, ease: "power2.out" }, 2.5);
-
-  // Desktop: the slot stays beside the steps (sticky), so it starts once the
-  // slot is in view and ends as the last step is read. Offsets come from the
-  // section and the steps, never from the sticky slot itself. Phones: the
-  // slot sits above the steps, so it drives itself while it's on screen.
-  const besideSteps = window.matchMedia("(min-width: 64rem)").matches;
   const section = slot.closest("section");
   const steps = section?.querySelector(".understand__process");
-  const desktop = besideSteps && section && steps;
-  const scrub = ScrollTrigger.create({
-    trigger: desktop ? section : slot,
-    start: desktop ? "top 20%" : "top 85%",
-    endTrigger: desktop ? steps : slot,
-    end: desktop ? "bottom 45%" : "bottom 30%",
-    scrub: 0.7,
-    animation: timeline,
-  });
+
+  const mm = gsap.matchMedia();
+  mm.add(
+    {
+      sticky: "(min-width: 64rem) and (min-height: 46rem)",
+      stacked: "(max-width: 63.99rem), (max-height: 45.99rem)",
+    },
+    (context) => {
+      // Reset all animated Three.js state before rebuilding so resize/rotation replays cleanly.
+      pose.rotation.set(restX + 0.2, restY - 0.2, 0);
+      blocks.forEach(({ object, materials }, index) => {
+        object.position.copy(chaos[index].position);
+        object.rotation.setFromVector3(chaos[index].rotation);
+        object.scale.set(1, 1, 1);
+        for (const material of materials) material.opacity = 1;
+      });
+      tangleMaterial.opacity = 0.9;
+      coreLight.intensity = 0;
+      for (const object of [...links, ...nodes]) object.scale.setScalar(HIDDEN);
+      syncTangle();
+
+      const timeline = gsap.timeline({
+        paused: true,
+        defaults: { ease: "power2.inOut", duration: 1 },
+        onUpdate: () => {
+          syncTangle();
+          invalidate();
+        },
+      });
+
+      // 01 — Context: gather halfway, turns relax.
+      blocks.forEach(({ object, home }, index) => {
+        const goal = index < modules.length ? home : landing[index - modules.length];
+        const halfway = chaos[index].position.clone().lerp(goal, 0.55);
+        timeline
+          .to(object.position, { x: halfway.x, y: halfway.y, z: halfway.z }, 0)
+          .to(
+            object.rotation,
+            {
+              x: chaos[index].rotation.x * 0.35,
+              y: chaos[index].rotation.y * 0.35,
+              z: chaos[index].rotation.z * 0.35,
+            },
+            0,
+          );
+      });
+      timeline.to(pose.rotation, { x: restX + 0.15, y: restY - 0.2, duration: 2 }, 0);
+
+      // 02 — Goal: everything finds its place.
+      blocks.forEach(({ object, home }, index) => {
+        const goal = index < modules.length ? home : landing[index - modules.length];
+        const at = 1 + (index % 6) * 0.04;
+        timeline
+          .to(object.position, { x: goal.x, y: goal.y, z: goal.z, ease: "expo.out" }, at)
+          .to(object.rotation, { x: 0, y: 0, z: 0, ease: "expo.out" }, at);
+      });
+      timeline.to(pose.rotation, { x: restX, y: restY, duration: 1 }, 2);
+
+      // 03 — Scope: only what's needed stays.
+      timeline.to(tangleMaterial, { opacity: 0, duration: 0.6 }, 2);
+      fragments.forEach(({ object, materials }, index) => {
+        const target = byLabel.get(fragments[index].data.into)!;
+        const at = 2 + index * 0.03;
+        timeline
+          .to(object.position, { z: target.home.z, duration: 0.7, ease: "power3.in" }, at)
+          .to(object.scale, { x: 0.6, y: 0.6, z: 0.6, duration: 0.7, ease: "power3.in" }, at)
+          .to(materials, { opacity: 0, duration: 0.5 }, at + 0.2);
+      });
+      timeline
+        .to(
+          links.map(({ scale }) => scale),
+          { x: 1, y: 1, z: 1, duration: 0.5, stagger: 0.05 },
+          2.3,
+        )
+        .to(
+          nodes.map(({ scale }) => scale),
+          { x: 1, y: 1, z: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.04 },
+          2.5,
+        )
+        .to(coreLight, { intensity: 2.5, duration: 0.5, ease: "power2.out" }, 2.5);
+
+      // Offsets come from the section and steps only when CSS sticks the intro
+      // (section-system.css: min-width 64rem AND min-height 46rem).
+      const desktop = Boolean(context.conditions?.sticky && section && steps);
+      ScrollTrigger.create({
+        trigger: desktop && section ? section : slot,
+        start: desktop ? "top 20%" : "top 85%",
+        endTrigger: desktop && steps ? steps : slot,
+        end: desktop ? "bottom 45%" : "bottom 30%",
+        scrub: 0.7,
+        animation: timeline,
+      });
+
+      invalidate();
+      return () => {
+        invalidate();
+      };
+    },
+  );
 
   return () => {
-    scrub.kill();
-    timeline.kill();
+    mm.revert();
     tangleGeometry.dispose();
     tangleMaterial.dispose();
   };

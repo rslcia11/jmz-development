@@ -65,9 +65,12 @@
 /* The direct channel most people here prefer: a pill, one step below the form's button. */
 .cta__direct .cta__whatsapp {
   display: inline-flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-1) var(--space-3);
+  max-width: 100%;
   min-height: 2.75rem;
+  padding-block: var(--space-2);
   padding-inline: var(--space-5);
   border: 1px solid var(--color-border-default);
   border-radius: var(--radius-full);
@@ -92,6 +95,7 @@
 
 .cta__direct a {
   color: var(--color-text-primary);
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-color: var(--color-border-default);
   text-underline-offset: 0.25em;

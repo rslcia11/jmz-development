@@ -59,7 +59,10 @@ export function playWork(system: Formation3D, slot: Element, invalidate: () => v
 
   // Emphasis: what the project does.
   const lifted = blocks.filter(({ data }) => data.lift);
+  let isEmphasised = false;
   const emphasise = (on: boolean) => {
+    if (on === isEmphasised) return;
+    isEmphasised = on;
     entrance.progress(1);
     const settings = { duration: 0.9, ease: "expo.out", onUpdate: invalidate };
     lifted.forEach(({ object, home, data }, index) => {
@@ -75,29 +78,40 @@ export function playWork(system: Formation3D, slot: Element, invalidate: () => v
     gsap.to(pose.rotation, { y: restY + (on ? 0.22 : 0), ...settings });
   };
 
-  const cleanups: (() => void)[] = [];
-  if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    const enter = () => emphasise(true);
-    const leave = () => emphasise(false);
-    card.addEventListener("pointerenter", enter);
-    card.addEventListener("pointerleave", leave);
-    cleanups.push(() => {
-      card.removeEventListener("pointerenter", enter);
-      card.removeEventListener("pointerleave", leave);
-    });
-  } else {
-    const middle = ScrollTrigger.create({
-      trigger: slot,
-      start: "top 55%",
-      end: "bottom 35%",
-      onToggle: ({ isActive }) => emphasise(isActive),
-    });
-    cleanups.push(() => middle.kill());
-  }
+  const mm = gsap.matchMedia();
+  mm.add(
+    {
+      pointer: "(hover: hover) and (pointer: fine)",
+      touch: "(hover: none), (pointer: coarse)",
+    },
+    (context) => {
+      if (context.conditions?.pointer) {
+        const enter = () => emphasise(true);
+        const leave = () => emphasise(false);
+        card.addEventListener("pointerenter", enter);
+        card.addEventListener("pointerleave", leave);
+        return () => {
+          card.removeEventListener("pointerenter", enter);
+          card.removeEventListener("pointerleave", leave);
+          emphasise(false);
+        };
+      }
+
+      ScrollTrigger.create({
+        trigger: slot,
+        start: "top 55%",
+        end: "bottom 35%",
+        onToggle: ({ isActive }) => emphasise(isActive),
+      });
+      return () => {
+        emphasise(false);
+      };
+    },
+  );
 
   return () => {
+    mm.revert();
     start.kill();
     entrance.kill();
-    for (const cleanup of cleanups) cleanup();
   };
 }

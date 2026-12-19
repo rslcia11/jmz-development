@@ -1,8 +1,9 @@
 ---
 /*
-  Floating WhatsApp shortcut. Hidden over the hero (its own CTAs are there)
-  and over the contact section (WhatsApp is offered there in full), so it
-  only accompanies the reading in between. Without JS it simply stays.
+  Floating WhatsApp shortcut. Hidden over the hero (its own CTAs are there),
+  over the contact section (WhatsApp is offered there in full), and over the
+  footer (where WhatsApp is repeated), so it only accompanies reading in
+  between. Without JS it simply stays.
 */
 import { whatsapp } from "../data/navigation";
 ---
@@ -31,9 +32,11 @@ import { whatsapp } from "../data/navigation";
 
 <script>
   const button = document.querySelector<HTMLElement>("[data-whatsapp-float]");
-  const covering = [document.querySelector(".hero"), document.querySelector("#contact")].filter(
-    (element): element is Element => element !== null,
-  );
+  const covering = [
+    document.querySelector(".hero"),
+    document.querySelector("#contact"),
+    document.querySelector(".site-footer"),
+  ].filter((element): element is Element => element !== null);
 
   if (button && covering.length) {
     const inView = new Set<Element>();

@@ -246,6 +246,14 @@
     padding-block: var(--section-space-mobile);
   }
 
+  .work__title {
+    font-size: var(--text-heading-xl);
+  }
+
+  .work__lead {
+    font-size: var(--text-body-md);
+  }
+
   .work__projects {
     margin-top: var(--space-16);
   }

@@ -1,19 +1,31 @@
-.build {
+/*
+  Shared two-column intro + numbered list layout for Build, Understand, and About.
+  Existing semantic class names are grouped here so markup and GSAP queries stay intact.
+*/
+.build,
+.understand,
+.about {
   padding-block: var(--section-space);
   border-top: 1px solid var(--color-border-subtle);
 }
 
-.build__inner {
+.build__inner,
+.understand__inner,
+.about__inner {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--space-12);
 }
 
-.build__intro {
+.build__intro,
+.understand__intro,
+.about__intro {
   grid-column: 1 / span 5;
 }
 
-.build__eyebrow {
+.build__eyebrow,
+.understand__eyebrow,
+.about__eyebrow {
   margin-bottom: var(--space-8);
   color: var(--color-brand);
   font-family: var(--font-mono);
@@ -23,7 +35,9 @@
   text-transform: uppercase;
 }
 
-.build__title {
+.build__title,
+.understand__title,
+.about__title {
   font-size: var(--text-heading-xl);
   font-weight: var(--font-weight-medium);
   line-height: var(--leading-tight);
@@ -31,7 +45,9 @@
   text-wrap: balance;
 }
 
-.build__lead {
+.build__lead,
+.understand__lead,
+.about__lead {
   max-width: 38rem;
   margin-top: var(--space-8);
   color: var(--color-text-secondary);
@@ -39,31 +55,41 @@
   line-height: var(--leading-relaxed);
 }
 
-.build__capabilities {
+.build__capabilities,
+.understand__process,
+.about__signals {
   grid-column: 7 / -1;
   display: flex;
   flex-direction: column;
 }
 
-.build__capability {
+.build__capability,
+.understand__step,
+.about__signal {
   display: grid;
-  grid-template-columns: 3rem 1fr;
+  grid-template-columns: 3rem minmax(0, 1fr);
   gap: var(--space-6);
   padding-block: var(--space-8);
   border-top: 1px solid var(--color-border-default);
 }
 
-.build__capability:last-child {
+.build__capability:last-child,
+.understand__step:last-child,
+.about__signal:last-child {
   border-bottom: 1px solid var(--color-border-default);
 }
 
-.build__number {
+.build__number,
+.understand__number,
+.about__number {
   color: var(--color-text-muted);
   font-family: var(--font-mono);
   font-size: var(--text-label);
 }
 
-.build__category {
+.build__category,
+.understand__label,
+.about__label {
   margin-bottom: var(--space-3);
   color: var(--color-brand);
   font-family: var(--font-mono);
@@ -72,14 +98,18 @@
   text-transform: uppercase;
 }
 
-.build__capability h3 {
+.build__capability h3,
+.understand__step h3,
+.about__signal h3 {
   margin-bottom: var(--space-3);
   font-size: var(--text-heading-md);
   font-weight: var(--font-weight-medium);
   letter-spacing: var(--tracking-tight);
 }
 
-.build__capability p:last-child {
+.build__capability p:last-child,
+.understand__step p:last-child,
+.about__signal p:last-child {
   max-width: 32rem;
   color: var(--color-text-secondary);
   font-size: var(--text-body-sm);
@@ -88,27 +118,45 @@
 
 /* Collapse to one track: 12 columns keep 11 gaps (528px) and overflow phones. */
 @media (max-width: 63.99rem) {
-  .build__inner {
+  .build__inner,
+  .understand__inner,
+  .about__inner {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .build__intro,
-  .build__capabilities {
+  .understand__intro,
+  .about__intro,
+  .build__capabilities,
+  .understand__process,
+  .about__signals {
     grid-column: 1 / -1;
   }
 
-  .build__capabilities {
+  .build__capabilities,
+  .understand__process,
+  .about__signals {
     margin-top: var(--space-8);
   }
 }
 
 @media (max-width: 47.99rem) {
-  .build {
+  .build,
+  .understand,
+  .about {
     padding-block: var(--section-space-mobile);
   }
 
-  .build__capability {
-    grid-template-columns: 2rem 1fr;
+  .build__lead,
+  .understand__lead,
+  .about__lead {
+    font-size: var(--text-body-md);
+  }
+
+  .build__capability,
+  .understand__step,
+  .about__signal {
+    grid-template-columns: 2rem minmax(0, 1fr);
     gap: var(--space-4);
   }
 }

@@ -19,6 +19,7 @@
 .site-nav__brand {
   display: inline-flex;
   justify-self: start;
+  min-width: 0;
 }
 
 /* Wordmark (Logo.astro): outlined paths, colored from the tokens. */
@@ -87,9 +88,24 @@
   justify-self: end;
 }
 
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .site-nav {
+    gap: var(--space-4);
+  }
+
+  .site-nav__links {
+    gap: var(--space-5);
+  }
+
+  .logo {
+    height: 1.5rem;
+  }
+}
+
 @media (max-width: 47.99rem) {
   .site-nav {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-4);
   }
 
   .site-nav__links {
@@ -103,5 +119,16 @@
 
   .js .site-nav__toggle {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 24rem) {
+  .logo {
+    height: 1.35rem;
+  }
+
+  .site-nav__toggle,
+  .mobile-menu__close {
+    padding-inline: var(--space-4);
   }
 }

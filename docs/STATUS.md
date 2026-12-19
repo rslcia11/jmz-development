@@ -1,6 +1,6 @@
 # Project Status — JMZ Development & Solutions website
 
-_Last updated: 2026-10-01 — update at the close of any Level 2+ change._
+_Last updated: 2026-12-18 — update at the close of any Level 2+ change._
 
 ## Where we are
 
@@ -27,9 +27,9 @@ and parked until there is a domain.
 | 7 — Work (+ Capability) | 🔄 review | A shape per project, hover shows what it does (wow 3) |
 | 9 — About / Approach | ✅ copy | System rests (no slot) |
 | 10 — Contact | 🔄 review | System converges; the form wakes it; channel deferred |
-| 11–14 — Polish, perf, a11y, QA | ⏳ pending | Real-device testing mandatory (ADR 0002) |
+| 11–14 — Polish, perf, a11y, QA | 🔄 review | Responsive polish (320px–1440px, landscape), `gsap.matchMedia()` sync, CSS DRY consolidation (`section-list.css`, `reset.css` first) done; real-device testing still mandatory (ADR 0002) |
 | SEO (§53) | 📋 planned | Implement when the domain exists |
-| 404 (§66) | ⏳ pending | |
+| 404 (§66) | ✅ done | Branded 404 page using `BaseLayout` (`src/pages/404.astro`, `src/styles/not-found.css`) |
 
 ## Decisions (§82)
 
@@ -46,7 +46,7 @@ and parked until there is a domain.
 | Page structure | Six sections (owner); Systems and Capability live inside Services and Work | — |
 | Work section | Real projects only, ERPs without client names | `src/data/projects.ts` |
 | Contact | 4-field form shell (§52); mailto until a provider is chosen | `src/components/CTA.astro` |
-| WhatsApp | +593 96 378 7516: pill in Contact, footer, mobile menu, and a floating shortcut hidden over the hero and Contact | `src/data/navigation.ts`, `WhatsAppButton.astro` |
+| WhatsApp | +593 96 378 7516: pill in Contact, footer, mobile menu, and a floating shortcut hidden over the hero, Contact, and footer | `src/data/navigation.ts`, `WhatsAppButton.astro` |
 | SEO | WebSite + Organization JSON-LD, canonical, OG/X, sitemap, robots | [seo-plan.md](seo-plan.md) |
 
 ## Blocked / pending owner
@@ -68,7 +68,7 @@ and parked until there is a domain.
 1. Owner review; adjust formations/timings from feedback.
 2. Real-device pass (iOS Safari, mid-range Android): Work grid with several
    systems on screen, sticky intros, touch emphasis.
-3. Phases 11–14, 404, SEO, deploy.
+3. Phases 11–14 real-device QA, SEO, deploy.
 
 ## Motion system
 
