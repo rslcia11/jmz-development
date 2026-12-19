@@ -1,6 +1,6 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { contactLink } from "../data/navigation";
+import { contactLink, homeHref } from "../data/navigation";
 ---
 
 <BaseLayout
@@ -21,7 +21,7 @@ import { contactLink } from "../data/navigation";
       </p>
 
       <div class="hero__actions">
-        <a class="hero__primary-action" href="/">Volver al inicio</a>
+        <a class="hero__primary-action" href={homeHref}>Volver al inicio</a>
         <a class="hero__secondary-action" href={contactLink.href}>Hablemos</a>
       </div>
     </div>

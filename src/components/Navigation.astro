@@ -1,11 +1,11 @@
 ---
-import { allLinks, contactEmail, contactLink, sectionLinks, whatsapp } from "../data/navigation";
+import { allLinks, contactEmail, contactLink, homeHref, sectionLinks, whatsapp } from "../data/navigation";
 import Logo from "./Logo.astro";
 ---
 
 <header class="site-header">
   <nav class="site-nav container" aria-label="Navegación principal">
-    <a class="site-nav__brand" href="/" aria-label="JMZ Development & Solutions — Inicio">
+    <a class="site-nav__brand" href={homeHref} aria-label="JMZ Development & Solutions — Inicio">
       <Logo />
     </a>
 

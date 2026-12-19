@@ -4,6 +4,7 @@ import Navigation from "../components/Navigation.astro";
 import Footer from "../components/Footer.astro";
 import SystemStage from "../components/SystemStage.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
+import { withBase } from "../data/navigation";
 
 interface Props {
   title?: string;
@@ -15,6 +16,23 @@ const {
   title = "Desarrollo de software a medida en Ecuador | JMZ Development",
   description = "Sistemas de gestión y ERP, inteligencia artificial y páginas web a medida. Te escuchamos primero y construimos lo que te ayuda a crecer.",
 } = Astro.props;
+
+const geistRegular = withBase("/fonts/geist/Geist-Variable.woff2");
+const geistMono = withBase("/fonts/geist/GeistMono-Variable.woff2");
+const fontFaceCss = `@font-face {
+  font-family: "Geist";
+  src: url("${geistRegular}") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Geist Mono";
+  src: url("${geistMono}") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}`;
 ---
 
 <!doctype html>
@@ -25,18 +43,19 @@ const {
     <meta name="description" content={description} />
     <meta name="theme-color" content="#0b0b0a" />
     <title>{title}</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={withBase("/favicon.svg")} type="image/svg+xml" />
+    <link rel="icon" href={withBase("/favicon.ico")} sizes="32x32" />
+    <link rel="apple-touch-icon" href={withBase("/apple-touch-icon.png")} />
 
     <!-- The headline is the LCP: fetch its font with the HTML, not after the CSS. -->
     <link
       rel="preload"
-      href="/fonts/geist/Geist-Variable.woff2"
+      href={geistRegular}
       as="font"
       type="font/woff2"
       crossorigin
     />
+    <style is:inline set:html={fontFaceCss} />
 
     <!--
       Set inline, before first paint. .motion-ready gates reveal styles (no

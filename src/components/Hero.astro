@@ -1,6 +1,6 @@
 ---
 import HeroSystem from "./HeroSystem.astro";
-import { contactLink } from "../data/navigation";
+import { contactLink, withBase } from "../data/navigation";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -21,7 +21,7 @@ import { contactLink } from "../data/navigation";
 
       <div class="hero__actions">
         <a class="hero__primary-action" href={contactLink.href}>Hagámoslo software</a>
-        <a class="hero__secondary-action" href="/#work">Ver proyectos reales</a>
+        <a class="hero__secondary-action" href={withBase("/#work")}>Ver proyectos reales</a>
       </div>
     </div>
 
